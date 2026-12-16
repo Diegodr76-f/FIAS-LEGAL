@@ -79,3 +79,17 @@ jobs:
       - name: Desplegar
         id: desplegar
         uses: actions/deploy-pages@v4
+
+  # GitHub apaga un workflow programado tras 60 días sin commits en el
+  # repositorio, y el robot no hace commits a propósito. Volver a habilitarlo
+  # reinicia esa cuenta. Va en un trabajo aparte: el que ve los secretos no
+  # necesita permiso sobre Actions.
+  seguir-vivo:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/publicar.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
