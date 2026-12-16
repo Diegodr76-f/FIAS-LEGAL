@@ -6,7 +6,11 @@ name: Publicar Quórum
 # momento, en vez de dejar años de versiones viejas abiertas con la anterior.
 
 on:
-  push:
+  # Un push a main se publica solo si «Comprobaciones» salió bien: una página
+  # rota no llega a estar en línea.
+  workflow_run:
+    workflows: [Comprobaciones]
+    types: [completed]
     branches: [main]
   schedule:
     # 11:15 UTC = 6:15 Ecuador, todos los días (publica aunque no haya cambios:
@@ -25,6 +29,11 @@ concurrency:
 
 jobs:
   publicar:
+    # De workflow_run, solo un push que pasó: nunca un pull request (de un fork
+    # puede venir una rama llamada main).
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -58,7 +67,6 @@ jobs:
           mkdir -p _site/demo
           cp index.html _site/
           cp demo/datos-demo.json _site/demo/
-          for f in logo.svg logo.png; do [ -f "$f" ] && cp "$f" _site/ || true; done
 
       # El registro de este paso es PÚBLICO: el robot solo imprime conteos,
       # hojas y números de fila, nunca el contenido de una celda.

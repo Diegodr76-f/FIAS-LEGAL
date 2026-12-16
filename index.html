@@ -39,7 +39,7 @@
     --celeste:#00A4DC; --celeste-claro:#90D0EC; --celeste-grande:#0090C2;
     --lima:#BCD430; --lima-claro:#DCE47C;
     --aqui:#C9DA4C; --aqui-suave:#ECF2B4; --sobre-aqui:#1B262C;
-    --aviso:#9D6300; --aviso-tinte:#FFF4DA; --alerta:#B42318; --alerta-tinte:#FDECEA;
+    --aviso:#8A5600; --aviso-tinte:#FFF4DA; --alerta:#B42318; --alerta-tinte:#FDECEA;
     --f1:#00A4DC; --f2:#BCD430;
     --velo:rgba(20,38,46,.36);
     --sombra:0 1px 2px rgba(20,38,46,.06),0 16px 40px rgba(20,38,46,.16);
@@ -221,15 +221,16 @@
   .fila{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:2px;align-content:center;min-height:56px;
     padding:9px 16px;border-bottom:1px solid var(--g4);cursor:pointer;outline-offset:-2px}
   .fila:hover{background:var(--g3)}
-  .fila[aria-selected="true"]{background:var(--g4)}
-  .lista:focus-within .fila[aria-selected="true"]{background:var(--acento-tinte)}
-  .lista:focus-within .fila[aria-selected="true"] .t1{color:var(--acento)}
+  .fila[aria-current="true"]{background:var(--g4)}
+  .lista:focus-within .fila[aria-current="true"]{background:var(--acento-tinte)}
+  .lista:focus-within .fila[aria-current="true"] .t1{color:var(--acento)}
   .fila:focus-visible{outline:2px solid var(--acento);box-shadow:none}
   .t1{font-size:14px;line-height:20px;font-weight:500;color:var(--g12);min-width:0;overflow-wrap:anywhere}
   .t2{display:flex;align-items:center;flex-wrap:wrap;gap:0 6px;min-width:0;font-size:13px;line-height:18px;color:var(--g11)}
   .t2 .pt+.pt::before{content:"·";margin-right:6px;color:var(--g8)}
   .der{font-size:13px;line-height:20px;color:var(--g11);text-align:right;white-space:nowrap}
   .fila .doc{grid-column:2;grid-row:2;justify-self:end;align-self:center}
+  .doclink:not(.no){padding:3px 0;margin:-3px 0}
   .estw{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
   .estw.at{color:var(--aviso)}
   .fila.baja .t1{color:var(--g11)}
@@ -302,9 +303,9 @@
   .mini button,.mini a{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0;border:0;background:none;color:var(--g11);cursor:pointer;text-decoration:none;font-size:13px}
   .mini button:hover,.mini a:hover{color:var(--g12);text-decoration:none}
   .apartado{margin-top:28px;padding-top:12px;border-top:1px solid var(--g6)}
-  .apartado>h3{display:flex;align-items:baseline;gap:8px;font-size:13px;line-height:18px;font-weight:600;margin-bottom:10px;color:var(--g12)}
-  .apartado>h3 .n{font-weight:400;color:var(--g11);}
-  .apartado>h3 .r{margin-left:auto;font-weight:400}
+  .apartado>h2{display:flex;align-items:baseline;gap:8px;font-size:13px;line-height:18px;font-weight:600;margin-bottom:10px;color:var(--g12)}
+  .apartado>h2 .n{font-weight:400;color:var(--g11);}
+  .apartado>h2 .r{margin-left:auto;font-weight:400}
   dl.datos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;margin:0}
   dl.datos>div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px;padding:7px 0;border-bottom:1px solid var(--g4);align-items:baseline}
   dl.datos>div.ancho{grid-column:1/-1}
@@ -322,6 +323,7 @@
   .hist .hm .sg{background:var(--hoja)}
   .hist .hx{min-width:0}
   .hist .ht{display:block;font-weight:500}
+  .hist .ht>a{display:inline-block;padding:2px 0;margin:-2px 0}
   .hist .hs{display:block;font-size:13px;line-height:18px;color:var(--g11)}
   .hist li.fin .hm,.hist li.fin .ht{color:var(--g11)}
   .hist li.fut .hd,.hist li.fut .ht{color:var(--aviso)}
@@ -433,7 +435,7 @@
   .lgrid{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
   .lhead{width:100%;max-width:calc(68ch + 96px);padding:28px 32px 0 96px;font-size:14px}
   .lhead .kick{margin-bottom:2px}
-  .lhead h2{font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+  .lhead h1{font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
   .lhead .frase{margin-top:8px}
   .lhead .mini{margin-top:8px}
   .ltexto{width:100%;max-width:calc(68ch + 128px);padding:24px 32px 48px 96px;font-family:var(--serif);font-size:18px;line-height:28px;color:var(--g12);text-wrap:pretty;hyphens:auto}
@@ -443,7 +445,7 @@
   .ltexto .lh1{font-family:var(--serif);font-weight:600;font-size:.86em;line-height:1.5;letter-spacing:.06em;font-variant-caps:all-small-caps;font-size:1em;color:var(--g12);text-align:center;margin:2.2em 0 1em;scroll-margin-top:24px}
   .ltexto .lh1:first-child{margin-top:.4em}
   .ltexto .lh2{font-weight:600;margin:1.6em 0 .6em;scroll-margin-top:24px}
-  .lpg{float:right;margin-left:12px;font:400 12px/1.9 var(--sans);letter-spacing:0;font-variant-caps:normal;color:var(--g8)}
+  .lpg{float:right;margin-left:12px;font:400 12px/1.9 var(--sans);letter-spacing:0;font-variant-caps:normal;color:var(--g11)}
   .ltabla{margin:1em 0 1.3em;overflow-x:auto;scroll-margin-top:24px}
   .ltabla .lpg{float:none;display:block;text-align:right;margin:0 0 4px}
   .ltabla table{border-collapse:collapse;width:100%;font-size:.86em;line-height:1.45}
@@ -457,20 +459,20 @@
   .lfig .btn{flex:0 0 auto}
   @media(max-width:600px){.lfig{flex-wrap:wrap}.lfig .btn{margin-left:32px}}
   .lix.p,.lix.tabla{display:block;padding:5px 16px 5px 28px;font-size:13px;line-height:18px;color:var(--g11)}
-  .lix.fig{display:block;padding:5px 16px 5px 70px;font-style:italic;color:var(--g11)}
+  .lix.fig{display:block;padding:5px 16px 5px 70px;color:var(--g11)}
   .lart{position:relative;margin:0 0 1.1em;scroll-margin-top:24px;border-radius:2px;transition:background-color 1.6s var(--ease)}
   .lart .lnum{position:absolute;left:-84px;width:70px;top:0;text-align:right;font-family:var(--sans);font-size:13px;line-height:28px;font-weight:600;color:var(--g11);text-decoration:none;white-space:nowrap}
   .ltexto.aa0 .lart .lnum{line-height:26px} .ltexto.aa2 .lart .lnum{line-height:32px}
   .lart .lnum:hover{color:var(--acento);text-decoration:underline}
-  .lart .lnum sup{font-size:10px;line-height:0;vertical-align:super;color:var(--aviso);margin-left:1px}
+  .lart .lnum sup{font-size:11px;line-height:0;vertical-align:super;color:var(--aviso);margin-left:1px}
   .lart .lrub{font-variant-caps:all-small-caps;letter-spacing:.04em;font-weight:600}
   .lart.flash{background:var(--aqui-suave);transition:none}
-  .lart .lanc{position:absolute;left:-84px;top:28px;display:flex;flex-direction:column;align-items:flex-end;gap:2px;width:70px;opacity:0;transition:opacity .12s var(--ease)}
+  .lart .lanc{position:absolute;left:-84px;top:28px;display:flex;flex-direction:column;align-items:flex-end;gap:0;width:70px;opacity:0;transition:opacity .12s var(--ease)}
   .lart:hover .lanc,.lart .lanc:focus-within{opacity:1}
-  .lart .lanc button{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 4px;border:0;border-radius:var(--r1);background:none;font:400 11px/1 var(--sans);color:var(--g11);cursor:pointer;white-space:nowrap}
+  .lart .lanc button{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 4px;border:0;border-radius:var(--r1);background:none;font:400 11px/1 var(--sans);color:var(--g11);cursor:pointer;white-space:nowrap}
   .lart .lanc button:hover{background:var(--g3);color:var(--g12)}
   .lref{display:flex;gap:8px;margin:.5em 0 .2em;padding-top:6px;border-top:1px solid var(--g4);font-family:var(--sans);font-size:13px;line-height:19px;color:var(--g11);hyphens:manual}
-  .lref .llam{font-size:10px;line-height:19px;font-weight:600;color:var(--aviso);vertical-align:super;flex:0 0 auto}
+  .lref .llam{font-size:11px;line-height:19px;font-weight:600;color:var(--aviso);vertical-align:super;flex:0 0 auto}
   .lref button{border:0;background:none;padding:0;color:var(--acento);cursor:pointer;text-decoration:underline;text-underline-offset:.18em;font:inherit}
   details.lant{font-family:var(--sans);font-size:13px;color:var(--g11)}
   details.lant summary{cursor:pointer;color:var(--g11);margin:.2em 0}
@@ -562,7 +564,6 @@
   .pasos-n code{font-size:12px;background:var(--g3);padding:1px 4px;border-radius:3px}
   .errbox{padding:9px 12px;margin-bottom:12px;border-radius:var(--r2);background:var(--alerta-tinte);color:var(--g12);font-size:13px;line-height:18px}
   .bootmsg{min-height:100vh;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--g11)}
-  #tip{display:none}
 
   /* --- entrada --- */
   .entrada{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:48px 16px;background:var(--fondo)}
@@ -580,6 +581,7 @@
   .ent .por .ic{color:var(--g11);margin-top:2px}
   .ent .msg{margin-bottom:14px;padding:9px 12px;border-radius:var(--r2);background:var(--acento-tinte);font-size:13px;line-height:18px}
   .ent .links{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;font-size:13px}
+  .ent .links .lnk{min-height:24px}
 
   /* ===== hasta 1100 px: las fuentes se angostan ===== */
   @media(max-width:1180px){
@@ -593,7 +595,7 @@
     .es-lector #view{grid-template-columns:var(--indice,260px) 1px minmax(0,1fr)}
   }
   @media(max-width:1000px){
-    .barra .ba .bl{display:none}
+    .barra .ba .bl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   }
 
   /* ===== celular y tableta angosta: pila Fuentes → Lista → Ficha ===== */
@@ -630,11 +632,11 @@
     .lscroll{overflow:visible}
     .sep{display:none}
     .es-detalle .lista{display:none}
-    .es-lista .fila[aria-selected="true"]{background:none}
+    .es-lista .fila[aria-current="true"]{background:none}
     .lart .lanc{display:none!important}
     .barra.lec .ba.prim,.barra.lec #lbLect{display:none}
     .barra.lec #lbIdx{flex:1 1 auto;width:auto;justify-content:center;gap:8px;padding:0 14px;background:var(--acento);color:var(--sobre-acento);border-color:var(--acento);font-weight:600}
-    .barra.lec #lbIdx .bl{display:inline}
+    .barra.lec #lbIdx .bl{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
     .es-lista .prev{display:none}
     .v-panel .prev{display:flex;order:-1}
     .v-panel .lista{border-top:1px solid var(--g6)}
@@ -650,7 +652,8 @@
     .barra{position:fixed;left:0;right:0;bottom:0;height:auto;padding:8px 12px calc(8px + env(safe-area-inset-bottom));gap:8px;box-shadow:0 -1px 0 var(--g6)}
     .barra .ba{height:48px}
     .barra .ba.prim{flex:1 1 auto;justify-content:center;font-size:15px;padding:0 14px}
-    .barra .ba:not(.prim) .bl,.barra kbd,.barra .esp,.barra .pos,.barra .solo-esc{display:none}
+    .barra .ba:not(.prim) .bl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    .barra kbd,.barra .esp,.barra .pos,.barra .solo-esc{display:none}
     .barra .ba:not(.prim){width:48px;justify-content:center;padding:0;border:1px solid var(--g6)}
     .barra.teclas{display:none}
     .docb{min-height:56px}
@@ -666,7 +669,7 @@
     .indice-abierto .es-lector .lista{display:flex;position:fixed;left:0;right:0;bottom:0;top:auto;z-index:70;max-height:80vh;border-top:1px solid var(--g6);border-radius:var(--r3) var(--r3) 0 0;box-shadow:var(--sombra);background:var(--panel)}
     .indice-abierto .es-lector .lscroll{overflow-y:auto}
     .lhead{padding:20px 16px 0}
-    .lhead h2{font-size:22px;line-height:30px}
+    .lhead h1{font-size:22px;line-height:30px}
     .ltexto{padding:16px 16px 40px;font-size:17px;line-height:27px}
     .margen-abajo{padding:0 16px 96px}
     .lart .lnum{position:static;display:inline;width:auto;font-size:14px;line-height:inherit;margin-right:2px;color:var(--g12)}
@@ -702,7 +705,6 @@
 </head>
 <body>
 <div id="app"><div class="bootmsg"><b>Quórum</b> · cargando…</div></div>
-<div id="tip"></div>
 <script>
 /* =====================================================================
    Quórum · actas, resoluciones y normativa de los cuerpos colegiados del FIAS
@@ -714,9 +716,8 @@
    ===================================================================== */
 
 /* ================= CONFIGURACIÓN ================= */
-// La marca en un solo lugar. Cuando llegue el logo del FIAS: guardar el
-// archivo junto a este (logo.svg o logo.png) y poner su nombre en `logo`.
-var MARCA = { nombre: "Quórum", sigla: "FIAS", logo: "" };
+// La marca en un solo lugar. Los logos del FIAS van embebidos en LOGO, más abajo.
+var MARCA = { nombre: "Quórum", sigla: "FIAS" };
 var DATOS_URL = "datos/";              // indice.json y un g-<grupo>.json por grupo
 var DEMO_URL = "demo/datos-demo.json"; // datos ficticios, sin cifrar
 var BLOQUEO_MIN = 20;                  // se cierra sola tras estos minutos sin uso
@@ -824,6 +825,7 @@ function fusionar(p){
   DB.generado=p.generado||DB.generado;
   if(p.claveTextos)CLAVES_TEXTO[g]=p.claveTextos;
   if(!ABIERTOS.includes(g))ABIERTOS.push(g);
+  tocar();
 }
 const NORMAS=()=>Object.values(DB.normas);
 const ACTAS=()=>Object.values(DB.actas);
@@ -939,19 +941,32 @@ async function abrirNotas(grupo,frase){
   const key=await claveDe(frase,salt,600000,["encrypt","decrypt"]);
   LLAVES[grupo]={key,salt};
   NOTAS[grupo]=[];
-  if(!env)return;
-  try{
+  let apartada=null;
+  if(env)try{
     const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(env.iv)},key,b64(env.ct));
     NOTAS[grupo]=JSON.parse(new TextDecoder().decode(pt))||[];
   }catch(e){
     // Se cambió la frase del grupo: las notas viejas no se pueden leer, pero
-    // no se botan. Se apartan, por si vuelve la frase anterior.
-    lsSet(NOTAS_LS+grupo+"_anterior",raw);
+    // no se botan. Se apartan, cada copia con su sal, por si vuelve esa frase.
+    apartada=NOTAS_LS+grupo+"_anterior_"+env.salt;
+    lsSet(apartada,raw);
     try{localStorage.removeItem(NOTAS_LS+grupo);}catch(e2){}
     const s=crypto.getRandomValues(new Uint8Array(16));
     LLAVES[grupo]={key:await claveDe(frase,s,600000,["encrypt","decrypt"]),salt:s};
     setTimeout(()=>toast("Hay notas guardadas con una frase anterior del grupo «"+grupo+"»: no se pueden leer con la actual.",6000),400);
   }
+  await recuperarNotas(grupo,frase,apartada);
+}
+/* Si volvió una frase anterior, sus notas apartadas se suman a las de ahora. */
+async function recuperarNotas(grupo,frase,salvo){
+  const pre=NOTAS_LS+grupo+"_anterior",ks=[],ya=new Set(NOTAS[grupo].map(n=>n.id));
+  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(pre)&&k!==salvo)ks.push(k);}}catch(e){return;}
+  const abiertas=[];
+  for(const k of ks){try{const env=JSON.parse(lsGet(k));
+    const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(env.iv)},await claveDe(frase,b64(env.salt),600000,["decrypt"]),b64(env.ct));
+    JSON.parse(new TextDecoder().decode(pt)).forEach(n=>{if(!ya.has(n.id)){ya.add(n.id);NOTAS[grupo].push(n);}});abiertas.push(k);}catch(e){}}
+  // La copia apartada se borra solo cuando las notas ya quedaron guardadas juntas.
+  if(abiertas.length&&await guardarNotas(grupo))abiertas.forEach(k=>{try{localStorage.removeItem(k);}catch(e){}});
 }
 async function guardarNotas(grupo){
   if(DEMO)return true;
@@ -964,12 +979,18 @@ function notasDe(t,id){return Object.values(NOTAS).flat().filter(n=>n.ref.t===t&
 function todasNotas(){return Object.entries(NOTAS).flatMap(([g,l])=>l.map(n=>Object.assign({_g:g},n))).sort((a,b)=>b.ts.localeCompare(a.ts));}
 
 /* ================= SESIÓN ================= */
-let relojBloqueo=null, MSG_LOGIN="";
-function tocar(){if(!ABIERTOS.length)return;clearTimeout(relojBloqueo);relojBloqueo=setTimeout(()=>cerrarSesion("Se cerró por inactividad. Vuelve a escribir la frase."),BLOQUEO_MIN*60000);}
+let relojBloqueo=null, ultimoUso=0, MSG_LOGIN="";
+/* Con la laptop suspendida el reloj del navegador no avanza: al volver, el primer
+   movimiento lo reiniciaría y las actas seguirían abiertas. Por eso se mide
+   también con la hora real. */
+function tocar(){if(!ABIERTOS.length)return;
+  if(ultimoUso&&Date.now()-ultimoUso>BLOQUEO_MIN*60000){cerrarSesion("Se cerró por inactividad. Vuelve a escribir la frase.");return;}
+  ultimoUso=Date.now();clearTimeout(relojBloqueo);relojBloqueo=setTimeout(()=>cerrarSesion("Se cerró por inactividad. Vuelve a escribir la frase."),BLOQUEO_MIN*60000);}
 ["click","keydown","mousemove","touchstart","scroll"].forEach(ev=>window.addEventListener(ev,tocar,{passive:true}));
+document.addEventListener("visibilitychange",tocar);
 /* Cerrar es olvidar: los datos descifrados, las llaves de las notas y la vista. */
 function cerrarSesion(msg){
-  clearTimeout(relojBloqueo);
+  clearTimeout(relojBloqueo);ultimoUso=0;
   DB=vacia();ABIERTOS=[];NOTAS={};LLAVES={};TEXTOS={};IDX={};PRE={activo:false,hechos:0,total:0};CLAVES_TEXTO={};DEMO=false;ST.art=null;
   ST.view="panel";ST.id=null;ST.aFecha=null;ST.fondo="all";ST.artVisible=null;
   // Lo que se buscó y lo que se abrió también se olvida.
@@ -1235,7 +1256,7 @@ function render(){
   const fl2=$("#filas"),fs2=$(".fscroll");
   if(fs2&&SCROLL._fuentes)fs2.scrollTop=SCROLL._fuentes;
   if(fl2&&fl2.dataset.sec&&SCROLL[fl2.dataset.sec]!=null)fl2.scrollTop=SCROLL[fl2.dataset.sec];
-  const s=fl2&&fl2.querySelector('.fila[aria-selected="true"]');
+  const s=fl2&&fl2.querySelector('.fila[aria-current="true"]');
   if(s){if(s.scrollIntoView&&!esMovil())try{s.scrollIntoView({block:"nearest"});}catch(e){}
     if(FOCO_LISTA)try{s.focus({preventScroll:true});}catch(e){}}
   FOCO_LISTA=false;
@@ -1427,13 +1448,16 @@ function destinoFila(el){return el.dataset.n?["norma",el.dataset.n]:el.dataset.a
    historial) y con ↵ hace la acción principal de lo que está a la vista. */
 function bindFilas(cont){
   if(!cont)return;
+  // Una lista vacía no es lista.
+  if(cont.id==="filas")cont.setAttribute("role",cont.querySelector('[role="listitem"]')?"list":"group");
   cont.querySelectorAll("[data-n],[data-anx],[data-a],[data-r],[data-sel]").forEach(el=>{
     if(el.tagName==="A"||el.tagName==="SECTION")return;
+    if(!el.closest("#filas"))el.tabIndex=0;   // fuera de la lista no hay flechas: cada fila, su parada de Tab
     el.onclick=ev=>{if(ev.target.closest("a,button,input,select,textarea,summary"))return;seleccionar(el,false);};
     el.onkeydown=ev=>{if(ev.target!==el)return;
       if(ev.key==="Enter"&&(ev.ctrlKey||ev.metaKey)){ev.preventDefault();ev.stopPropagation();const d=destinoFila(el);if(d)copiarCita(d[0],d[1]);return;}
       if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();ev.stopPropagation();
-        if(el.getAttribute("aria-selected")==="true"&&ev.key==="Enter"&&!esMovil())accionPrincipal();else seleccionar(el,false);}};
+        if(el.getAttribute("aria-current")==="true"&&ev.key==="Enter"&&!esMovil())accionPrincipal();else seleccionar(el,false);}};
     el.oncontextmenu=ev=>{const d=destinoFila(el);if(!d)return;menuCtx(ev,d[0],d[1],el);};
   });
 }
@@ -1448,7 +1472,7 @@ function seleccionar(el,teclado){
 function moverSel(d){
   const c=$("#filas");if(!c)return false;
   const filas=[...c.querySelectorAll(".fila[data-n],.fila[data-a],.fila[data-r],.fila[data-sel]")];if(!filas.length)return false;
-  let i=filas.findIndex(f=>f.getAttribute("aria-selected")==="true");
+  let i=filas.findIndex(f=>f.getAttribute("aria-current")==="true");
   if(i<0)i=filas.indexOf(document.activeElement);
   const j=Math.max(0,Math.min(filas.length-1,i<0?0:i+d));
   if(ST.view==="panel"){try{filas[j].focus();filas[j].scrollIntoView&&filas[j].scrollIntoView({block:"nearest"});}catch(e){}return true;}
@@ -1458,9 +1482,9 @@ function moverSel(d){
 function marcarSel(attr,id){
   const c=$("#filas");if(!c)return;
   const filas=[...c.querySelectorAll(`[${attr}]`)];
-  filas.forEach(x=>{x.setAttribute("aria-selected","false");x.tabIndex=-1;});
+  filas.forEach(x=>{x.removeAttribute("aria-current");x.tabIndex=-1;});
   const f=id!=null&&filas.find(x=>x.getAttribute(attr)===String(id));
-  if(f){f.setAttribute("aria-selected","true");f.tabIndex=0;}else if(filas[0])filas[0].tabIndex=0;
+  if(f){f.setAttribute("aria-current","true");f.tabIndex=0;}else if(filas[0])filas[0].tabIndex=0;
 }
 function primeraDe(attr){const f=$(`#filas [${attr}]`);return f?f.getAttribute(attr):null;}
 
@@ -1598,7 +1622,7 @@ function abrirPaleta(q){
 }
 function cerrarPaleta(silencio){
   const p=$("#pal");if(!p||p.hidden)return;p.hidden=true;const g=$("#gres");if(g)g.style.display="none";
-  if(!silencio){const f=$('#filas .fila[aria-selected="true"]');if(f)try{f.focus({preventScroll:true});}catch(e){}}
+  if(!silencio){const f=$('#filas .fila[aria-current="true"]');if(f)try{f.focus({preventScroll:true});}catch(e){}}
 }
 function bindPaleta(){
   const p=$("#pal"),i=$("#gq");if(!p||!i)return;
@@ -1653,13 +1677,14 @@ function rutaNorma(n){const p=n.anexo&&DB.normas[n.anexo];return p?`${tituloNorm
 /* El buscador de arriba: lo mismo que el de cada listado (coincide/pajaR),
    acotado al fondo elegido, y entiende citas cortas («ja 8 ago p. 3»). */
 function buscarTodo(q,max){
-  q=normalizaQ(q);const out=[],ref=hoyRef();
-  NORMAS().filter(n=>enFondo(fondoNorma(n))&&coincide(pajaNorma(n),q)).sort((a,b)=>tituloNorma(a).localeCompare(tituloNorma(b),"es",{numeric:true})).forEach(n=>{const e=estadoNorma(n,ref);
+  q=normalizaQ(q);const out=[],ref=hoyRef(),c=consulta(q);
+  // Primero las que lo traen en el nombre: «reglamento» no empieza por un anexo de un reglamento.
+  const enNombre=n=>casa(plano(n.nombre),c)?0:1;
+  NORMAS().filter(n=>enFondo(fondoNorma(n))&&coincide(pajaNorma(n),q)).sort((a,b)=>enNombre(a)-enNombre(b)||tituloNorma(a).localeCompare(tituloNorma(b),"es",{numeric:true})).forEach(n=>{const e=estadoNorma(n,ref);
     out.push({t:"norma",id:n.id,g:"Normas",a:tituloNorma(n),b:[estadoPalabras(e),n.tipo||"Norma",cuerpo(n.organo).nombre].join(" · "),sg:signoNorma(e),acc:n.texto?"Abrir · tiene texto":"Abrir"});});
   // El texto de cada norma: todo lo que el PDF trae (artículos, párrafos, títulos,
   // tablas y diagramas), lo más relevante primero. Si nada junta todas las palabras,
   // se ofrece lo que contiene alguna, y se dice.
-  const c=consulta(q);
   const hallar=alguna=>{const res=[];
     NORMAS().filter(n=>enFondo(fondoNorma(n))).forEach(n=>{const x=idxDe(n);if(!x)return;const hs=[];
       x.us.forEach(e=>{if(!casa(e.tp,c,alguna))return;
@@ -1683,7 +1708,7 @@ function buscarTodo(q,max){
       q:alg?c.pal.filter((w,j)=>h.e.tp.includes(c.rz[j])).join(" "):null});}));};
   const enTexto=hallar(false);aTexto(enTexto);
   ACTAS().filter(a=>enFondo(fondoActa(a))&&coincide(pajaActa(a),q)).sort((x,y)=>y.fecha.localeCompare(x.fecha)).forEach(a=>{const e=estadoActa(a),d=seguro(a.definitiva),p=seguro(a.provisional),nr=resDeActa(a.id).length;
-    out.push({t:"acta",id:a.id,g:"Actas",a:actaRef(a),b:`${e.key==="def"?"Acta definitiva":e.key==="prov"?"Acta provisional":"En elaboración"} · ${nr} resolución${nr===1?"":"es"}`,sg:signoActa(e),pdf:d||p,pdfTxt:d?"Acta definitiva":"Acta provisional",acc:"Ver la sesión"});});
+    out.push({t:"acta",id:a.id,g:"Actas",a:actaRef(a),b:`${e.key==="def"?"Acta definitiva":e.key==="prov"?"Acta provisional":"En elaboración"} · ${nr} ${nr===1?"resolución":"resoluciones"}`,sg:signoActa(e),pdf:d||p,pdfTxt:d?"Acta definitiva":"Acta provisional",acc:"Ver la sesión"});});
   RESOL().filter(r=>enFondo(fondoDeCuerpo(r.cuerpo))&&coincide(pajaRes(r),q)).sort((x,y)=>y.fecha.localeCompare(x.fecha)||String(x.punto).localeCompare(String(y.punto),undefined,{numeric:true})).forEach(r=>{const e=estadoRes(r,ref);
     out.push({t:"resolucion",id:r.id,g:"Resoluciones",a:trunc(r.texto,120),b:`${estadoPalabras(e)} · ${r.cuerpo} · ${fdate(r.fecha)} · punto ${r.punto}`,sg:signoRes(e),acc:"Abrir"});});
   let parcial=false;
@@ -1704,7 +1729,7 @@ function itemHit(h,q0){
     clic:()=>abrirHit(h,q0),
     html:k=>`<div class="pi${h.t==="texto"?" hijo"+(h.ult?" ult":""):""}" role="option" id="pi${k}" data-k="${k}" aria-selected="false"><span class="pis">${h.sg||""}</span>
       <span class="a">${marcar(h.a,q,"hit")}</span><span class="b">${h.t==="texto"?marcar(h.b,q,"hit"):esc(h.b)}</span>
-      <span class="acc">${h.t==="acta"&&h.pdf?`<a class="doclink" href="${esc(h.pdf)}" target="_blank" rel="noopener noreferrer" data-pdf>${ico("doc")}${esc(h.pdfTxt)}</a>`:esc(h.acc||"Abrir")}${kbdHTML("↵")}</span></div>`};
+      <span class="acc">${h.t==="acta"&&h.pdf?`<span class="doclink" data-pdf>${ico("doc")}${esc(h.pdfTxt)}</span>`:esc(h.acc||"Abrir")}${kbdHTML("↵")}</span></div>`};
 }
 function itemCmd(c){return {run:c.run,cita:null,clic:c.run,
   html:k=>`<div class="pi cmd" role="option" id="pi${k}" data-k="${k}" aria-selected="false"><span class="pis">${ico(c.ico||"der")}</span><span class="a">${esc(c.a)}</span><span class="acc">${c.kbd?kbdHTML(c.kbd):kbdHTML("↵")}</span></div>`};}
@@ -1764,7 +1789,7 @@ function pintaPaleta(q){
   g.querySelectorAll(".pi").forEach(el=>{
     el.onmousedown=e=>{if(!e.target.closest("a"))e.preventDefault();};
     el.onmousemove=()=>{if(PAL.sel!==+el.dataset.k){PAL.sel=+el.dataset.k;marcaPal(false);}};
-    el.onclick=e=>{const it=PAL.items[+el.dataset.k];if(e.target.closest("a[data-pdf]")){setTimeout(()=>cerrarPaleta(true),0);return;}cerrarPaleta(true);(it.clic||it.run)();};
+    el.onclick=e=>{const it=PAL.items[+el.dataset.k];if(e.target.closest("[data-pdf]")){cerrarPaleta(true);it.run();return;}cerrarPaleta(true);(it.clic||it.run)();};
   });
   g.querySelectorAll("[data-sug]").forEach(b=>b.onclick=()=>{const i=$("#gq");i.value=b.dataset.sug;pintaPaleta(i.value);i.focus();});
   const pt=$("#palTodos");if(pt)pt.onclick=()=>{elegirFondo("all");render();abrirPaleta(qq);};
@@ -1783,7 +1808,7 @@ function nadaPaleta(q){
 function alertList(){
   const out=[],hoy=todayISO();
   ACTAS().filter(a=>enFondo(fondoActa(a))).forEach(a=>{const e=estadoActa(a);if(e.key==="prov"&&e.dias>PROVISIONAL_DIAS)
-    out.push({sev:1,sg:sg("hueco","c-aviso"),t:`Acta provisional desde hace ${e.dias} días`,d:`${cuerpo(a.cuerpo).nombre} · sesión del ${fdate(a.fecha)} · aún sin acta definitiva`,go:["acta",a.id]});});
+    out.push({sev:1,dias:e.dias,sg:sg("hueco","c-aviso"),t:`Acta provisional desde hace ${e.dias} días`,d:`${cuerpo(a.cuerpo).nombre} · sesión del ${fdate(a.fecha)} · aún sin acta definitiva`,go:["acta",a.id]});});
   CAMBIOS().filter(c=>c.fecha>hoy&&enFondo(fondoCambio(c))).sort((x,y)=>x.fecha.localeCompare(y.fecha)).forEach(c=>{
     const nom=c.a.t==="norma"?laNorma(nombreNormaDe(c)):nombreResDe(c);
     out.push({sev:2,sg:sg(TERMINAN.includes(c.tipo)?"medio":"cuadro","c-aviso"),t:`Próximo: ${c.tipo.toLowerCase()} de ${nom}`,
@@ -1792,7 +1817,7 @@ function alertList(){
     out.push({sev:2,sg:sg("triangulo","c-aviso"),t:`Reforma sin texto en la matriz: ${tituloNorma(n)}`,d:`La del ${fdate(v.ultima.desde)} no trae su PDF; el que se abre es el de la versión anterior`,go:["norma",n.id]});});
   const r=revisionLista().length;
   if(r)out.push({sev:3,sg:sg("triangulo","c-aviso"),t:`${r} cosa${r===1?"":"s"} por completar en la matriz`,d:"Renglones del Excel con algo que no cuadra o sin enlace al documento",go:["revision"]});
-  return out.sort((a,b)=>a.sev-b.sev);
+  return out.sort((a,b)=>a.sev-b.sev||(b.dias||0)-(a.dias||0));
 }
 function bitacora(){
   const ref=hoyRef(),ev=[];
@@ -1808,13 +1833,13 @@ function bitacora(){
 function docActaHTML(a,corto){
   const def=seguro(a.definitiva),pro=seguro(a.provisional),e=estadoActa(a),vieja=e.key==="prov"&&e.dias>PROVISIONAL_DIAS;
   if(a.stub)return `<span class="doclink no" title="No está en la hoja Actas: lo resuelto viene de la matriz">${sg("punteado","c-gris")}En elaboración</span>`;
-  if(def)return `<a class="doclink" href="${esc(def)}" target="_blank" rel="noopener noreferrer" title="Abre el PDF del acta definitiva">${ico("doc")}${corto==="lista"?"Definitiva":"Acta definitiva"}</a>`;
-  if(pro)return `<a class="doclink" href="${esc(pro)}" target="_blank" rel="noopener noreferrer" title="${vieja?`Provisional hace ${e.dias} días`:"Abre el PDF del acta provisional"}">${sg("hueco",vieja?"c-aviso":"c-sec")}${corto?"Provisional":"Acta provisional"}</a>`;
+  if(def)return `<a class="doclink" tabindex="-1" href="${esc(def)}" target="_blank" rel="noopener noreferrer" title="Abre el PDF del acta definitiva">${ico("doc")}${corto==="lista"?"Definitiva":"Acta definitiva"}</a>`;
+  if(pro)return `<a class="doclink" tabindex="-1" href="${esc(pro)}" target="_blank" rel="noopener noreferrer" title="${vieja?`Provisional hace ${e.dias} días`:"Abre el PDF del acta provisional"}">${sg("hueco",vieja?"c-aviso":"c-sec")}${corto?"Provisional":"Acta provisional"}</a>`;
   return `<span class="doclink no">Sin PDF</span>`;
 }
 function filaEvHTML(x){
   const attr=x.t==="norma"?`data-n="${esc(x.id)}"`:x.t==="acta"?`data-a="${esc(x.id)}"`:`data-r="${esc(x.id)}"`;
-  return `<div class="fila ev" ${attr} role="option" tabindex="-1"><div class="t1">${esc(x.s)}</div><div class="der">${x.doc||""}</div>${x.m&&x.m.length?`<div class="t2">${x.m.map(p=>`<span class="pt">${esc(p)}</span>`).join("")}</div>`:""}</div>`;
+  return `<div class="fila ev" ${attr} role="listitem" tabindex="-1"><div class="t1">${esc(x.s)}</div><div class="der">${x.doc||""}</div>${x.m&&x.m.length?`<div class="t2">${x.m.map(p=>`<span class="pt">${esc(p)}</span>`).join("")}</div>`:""}</div>`;
 }
 function vPanel(){
   const ref=hoyRef(),ev=bitacora();
@@ -1823,8 +1848,8 @@ function vPanel(){
   vis.forEach(x=>{if(x.d!==dia){dia=x.d;h+=`<div class="gcab" role="presentation">${esc(may(diaSemana(x.d)))} ${esc(dmes(x.d))}</div>`;}h+=filaEvHTML(x);});
   $("#lista").innerHTML=`<div class="lcab"><div class="lt"><h1>Lo último</h1><span class="cnt">${ST.fondo==="all"?"todos los fondos":esc(ST.fondo)}</span></div>
       <p class="lsub">Sesiones, actas aprobadas y cambios a la normativa, de lo más nuevo a lo más viejo.</p></div>
-    <div class="lscroll" id="filas" data-sec="panel" role="listbox" aria-label="Lo último">${h||`<div class="vacio"><b>Todavía no hay movimientos</b>Aparecen al registrar sesiones y cambios en el Excel.</div>`}
-      ${ev.length>corte?`<div class="mas"><button class="btn sec" id="vermas">Ver más (${ev.length-corte})</button></div>`:""}</div>`;
+    <div class="lscroll" id="filas" data-sec="panel" role="list" aria-label="Lo último">${h||`<div class="vacio"><b>Todavía no hay movimientos</b>Aparecen al registrar sesiones y cambios en el Excel.</div>`}
+      ${ev.length>corte?`<div class="mas" role="listitem"><button class="btn sec" id="vermas">Ver más (${ev.length-corte})</button></div>`:""}</div>`;
   bindFilas($("#filas"));marcarSel("data-none",null);
   if($("#vermas"))$("#vermas").onclick=()=>{ST.ui.ultimo+=20;render();};
   // el resumen, en la vista previa
@@ -1839,12 +1864,12 @@ function vPanel(){
     html:`<div class="resumen"><p class="kick">${esc(may(largaDia(todayISO())))}${ST.aFecha?` · viendo el ${esc(longDate(ST.aFecha))}`:""}</p>
       <h2 class="tit">${ST.fondo==="all"?"Todos los fondos":esc(fondoNombre(ST.fondo))}</h2>
       <p class="totales"><span class="nw">${tot("vig",nVig.length,`norma${nVig.length===1?"":"s"} vigente${nVig.length===1?"":"s"}`)},</span> <span class="nw">${tot("leer",conTexto,conTexto===1?"con su texto para leer aquí":"con texto para leer aquí")};</span>
-        <span class="nw">${tot("actas",as.length,`acta${as.length===1?"":"s"} de sesión`)},</span> <span class="nw">${tot("prov",prov,"de ellas provisionales")};</span> y <span class="nw">${tot("resvig",rVig,`resolución${rVig===1?"":"es"} vigente${rVig===1?"":"s"}`)}.</span></p>
-      <section class="apartado"><h3>Pendiente <span class="n">${alerts.length||""}</span></h3>
+        <span class="nw">${tot("actas",as.length,`acta${as.length===1?"":"s"} de sesión`)},</span> <span class="nw">${tot("prov",prov,"de ellas provisionales")};</span> y <span class="nw">${tot("resvig",rVig,`${rVig===1?"resolución vigente":"resoluciones vigentes"}`)}.</span></p>
+      <section class="apartado"><h2>Pendiente <span class="n">${alerts.length||""}</span></h2>
         ${alerts.length?`<div class="bloque">${alerts.slice(0,7).map((a,k)=>`<div class="fila pend" data-al="${k}" role="button" tabindex="0">${a.sg}<div class="t1">${esc(a.t)}</div><div class="t2">${esc(a.d)}</div></div>`).join("")}</div>`
           :`<p class="lsub">Nada pendiente: las actas tienen su definitiva y la matriz está completa.</p>`}</section>
-      <section class="apartado"><h3>Normativa vigente <span class="n">${vista.length}</span>${vista.length?`<button class="lnk r" id="vertodas">Ver toda la normativa</button>`:""}</h3>
-        <div id="pnormas" class="bloque">${vista.length?vista.slice(0,8).map(n=>filaNormaHTML(n,estadoNorma(n,ref),ref,"",0,false)).join(""):`<p class="lsub" style="padding:10px 0">Todavía no hay normas en la matriz${ST.fondo!=="all"?" para este fondo":""}.</p>`}</div></section>
+      <section class="apartado"><h2>Normativa vigente <span class="n">${vista.length}</span>${vista.length?`<button class="lnk r" id="vertodas">Ver toda la normativa</button>`:""}</h2>
+        <div id="pnormas" class="bloque" role="list" aria-label="Normativa vigente">${vista.length?vista.slice(0,8).map(n=>filaNormaHTML(n,estadoNorma(n,ref),ref,"",0,false)).join(""):`<p class="lsub" style="padding:10px 0">Todavía no hay normas en la matriz${ST.fondo!=="all"?" para este fondo":""}.</p>`}</div></section>
       <p class="pie-dato">${gen&&!isNaN(gen)?`Datos publicados el ${esc(fdate(gen.toISOString().slice(0,10)))}, ${esc(gen.toLocaleTimeString("es-EC",{hour:"2-digit",minute:"2-digit"}))}`:"Datos de la matriz"}${DEMO?" · demostración con datos ficticios":""}.</p></div>`,
     bind:()=>{
       const V=$("#prev");
@@ -1876,11 +1901,11 @@ function filaNormaHTML(n,e,ref,q,niv,sigue,attr){
   if(niv)partes.push(numAnexo(n)<999?"Anexo "+numAnexo(n):"Anexo");else if(padre)partes.push(esc(etiquetaAnexo(n)));
   else if(n.organo)partes.push(esc(cuerpoCorto(n.organo)));
   partes.push(`<span class="estw${eb.at?" at":""}">${eb.h}</span>`);
-  return `<div class="fila norma${niv?" anexo":""}${sigue?" sigue":""}${e.key==="baja"?" baja":""}" ${attr||"data-n"}="${esc(n.id)}" role="option" tabindex="-1" aria-selected="false">
+  return `<div class="fila norma${niv?" anexo":""}${sigue?" sigue":""}${e.key==="baja"?" baja":""}" ${attr||"data-n"}="${esc(n.id)}" role="listitem" tabindex="-1">
     <div class="t1">${marcar(tituloNorma(n),q,"hit")}</div>
     <div class="der" title="${u?"Último cambio: "+esc(u.tipo):"Aprobada"}">${tiempo(u?u.fecha:n.fecha,fdate(u?u.fecha:n.fecha))}</div>
     <div class="t2">${partes.map(p=>`<span class="pt">${p}</span>`).join("")}</div>
-    <div class="doc">${pdf?`<a class="doclink" href="${esc(pdf)}" target="_blank" rel="noopener noreferrer" title="El PDF que rige ${ST.aFecha?"a esa fecha":"hoy"}">${ico("doc")}PDF vigente</a>`:`<span class="doclink no">Sin PDF</span>`}</div>
+    <div class="doc">${pdf?`<a class="doclink" tabindex="-1" href="${esc(pdf)}" target="_blank" rel="noopener noreferrer" title="El PDF que rige ${ST.aFecha?"a esa fecha":"hoy"}">${ico("doc")}PDF vigente</a>`:`<span class="doclink no">Sin PDF</span>`}</div>
   </div>`;
 }
 function listaNormasHTML(l,ref,q){
@@ -1894,8 +1919,8 @@ function listaNormasHTML(l,ref,q){
   if(f.orden==="fondo"){[...new Set(vivos.map(x=>fondoNorma(x.n)))].forEach(fd=>{h+=grupo(fondoNombre(fd)||"Sin fondo",vivos.filter(x=>fondoNorma(x.n)===fd));});}
   else if(vivos.length)h+=grupo(f.estado==="vence"?"Por derogarse":f.estado==="reformada"?"Con reformas":f.texto?"Con su texto en Quórum":f.orden==="rec"?"Vigentes, por último cambio":"Vigentes",vivos);
   if(muertos.length){const abiertas=f.estado==="baja"||ST.ui.verDerogadas||!vivos.length||!!f.q;
-    h+=abiertas?grupo("Derogadas o sin efecto",muertos)+(f.estado!=="baja"&&vivos.length&&!f.q?`<button class="plegable" id="verDerog" aria-expanded="true">${ico("arriba")}Plegar las derogadas</button>`:"")
-      :`<button class="plegable" id="verDerog" aria-expanded="false">${ico("der")}Ver ${muertos.length===1?"la derogada":`las ${muertos.length} derogadas`}</button>`;}
+    h+=abiertas?grupo("Derogadas o sin efecto",muertos)+(f.estado!=="baja"&&vivos.length&&!f.q?`<div role="listitem"><button class="plegable" id="verDerog" aria-expanded="true">${ico("arriba")}Plegar las derogadas</button></div>`:"")
+      :`<div role="listitem"><button class="plegable" id="verDerog" aria-expanded="false">${ico("der")}Ver ${muertos.length===1?"la derogada":`las ${muertos.length} derogadas`}</button></div>`;}
   return h;
 }
 function tituloNormativa(){const f=ST.nf;return f.texto?"Para leer aquí":f.estado==="vig"?"Normativa vigente":f.estado==="vence"?"Por derogarse":f.estado==="baja"?"Normas derogadas":f.estado==="reformada"?"Normas con reformas":"Normativa";}
@@ -1911,7 +1936,7 @@ function vNormativa(){
       <div class="lfil">${gsel("estado",[["vig","Vigentes"],["reformada","Con reformas"],["vence","Por derogarse"],["baja","Derogadas"]],f.estado,"Estado","Todas")}
         ${gsel("tipo",tipos,f.tipo,"Tipo","Todos")}${gsel("organo",organos,f.organo,"Órgano","Todos")}
         ${gsel("orden",[["az","Nombre"],["rec","Último cambio"],["fondo","Fondo"]],f.orden,"Orden",null)}</div></div>
-    <div class="lscroll" id="filas" data-sec="normativa" role="listbox" aria-label="Normas"></div>`;
+    <div class="lscroll" id="filas" data-sec="normativa" role="list" aria-label="Normas"></div>`;
   pintaFilas=()=>{
     const l=normasFiltradas(),hay=NORMAS().filter(n=>enFondo(fondoNorma(n))).length;
     $("#cnt").textContent=`${l.length} de ${hay} norma${hay===1?"":"s"}`;
@@ -1963,7 +1988,7 @@ function relacionesNorma(n,e){
   if(n.res)cambiosPor(n.res).filter(c=>!(c.a.t==="norma"&&c.a.id===n.id)).forEach(c=>out.push(`<span class="verbo">Con su aprobación, ${esc((VERBO_PRESENTE[c.tipo]||c.tipo).toLowerCase())}</span> ${linkObjetivo(c)}${c.articulos?`, ${esc(c.articulos)}`:""}`));
   if(e.key==="baja"&&e.cambio.por)NORMAS().filter(x=>x.res===e.cambio.por.id&&x.id!==n.id).forEach(x=>out.push(`<span class="verbo">La reemplaza</span> ${irA("norma",x.id,esc(tituloNorma(x)))}`));
   const t=plano(tituloNorma(n)),men=t.length>12?RESOL().filter(r=>plano(r.texto).includes(t)&&r.id!==n.res):[];
-  if(men.length)out.push(`<span class="verbo">La mencionan</span> <button class="lnk" data-mencion="${esc(tituloNorma(n))}">${men.length} resolución${men.length===1?"":"es"}</button>`);
+  if(men.length)out.push(`<span class="verbo">La mencionan</span> <button class="lnk" data-mencion="${esc(tituloNorma(n))}">${men.length} ${men.length===1?"resolución":"resoluciones"}</button>`);
   return out;
 }
 function fichaNorma(n){
@@ -1973,7 +1998,7 @@ function fichaNorma(n){
   const sesion=r?irA("resolucion",r.id,esc(`punto ${r.punto} de esa sesión`)):a&&!a.stub?irA("acta",a.id,"ver la sesión")+(n.punto?" · punto "+esc(n.punto):""):esc(n.punto?`punto ${n.punto}`:"");
   const html=`
     <p class="kick">${kick}</p>
-    <h2 class="tit" id="ftit">${esc(tituloNorma(n))}</h2>
+    <h1 class="tit" id="ftit">${esc(tituloNorma(n))}</h1>
     <p class="frase">${fraseNorma(n,ref)}</p>
     ${v&&v.sinTextoUltima&&e.key!=="baja"?`<div class="aviso">${sg("triangulo","c-aviso")}<span>La ${esc(v.ultima.tipo.toLowerCase())} del ${esc(longDate(v.ultima.desde))} no trae su texto en la matriz: el PDF que se abre es el de la versión anterior.</span></div>`:""}
     <ul class="docs">
@@ -1982,7 +2007,7 @@ function fichaNorma(n){
         :`<li class="no"><div class="docb">${ico("doc","i20")}<span class="dx"><span class="dt">Sin PDF</span><span class="dd">La matriz no trae el enlace al texto${e.key==="nada"?"":" vigente"}</span></span></div></li>`}
     </ul>
     <div class="mini"><button data-cita="norma|${esc(n.id)}">${ico("cita")}Copiar cita</button><button data-enlace="norma|${esc(n.id)}">${ico("enlace")}Copiar enlace</button></div>
-    <section class="apartado"><h3>Datos</h3>${datosHTML([
+    <section class="apartado"><h2>Datos</h2>${datosHTML([
       ["De",esc(cuerpo(n.organo).nombre)],
       ["Vigencia",esc(e.label)],
       ["Aprobada",`${tiempo(n.fecha,longDate(n.fecha))}<div class="s">${sesion}</div>`],
@@ -1993,12 +2018,12 @@ function fichaNorma(n){
       n._g?["Grupo de acceso",esc(n._g==="demo"?"demostración":n._g)]:null,
       DB.generado?["Datos al",esc(fdate(String(DB.generado).slice(0,10)))]:null,
       n.obs?["Observaciones",esc(n.obs),true]:null])}</section>
-    ${anx.length?`<section class="apartado"><h3>Anexos <span class="n">${anx.length}</span></h3><p class="lsub" style="margin:-4px 0 6px">Cada anexo es una norma completa, con su propio texto y su propia vigencia.</p>
-      <div class="bloque">${anx.map((x,i)=>filaNormaHTML(x,estadoNorma(x,ref),ref,"",1,false,"data-anx").replace(" anexo"," anexo-propio")).join("")}</div></section>`:""}
-    <section class="apartado"><h3>Historia <span class="n">${ev.length}</span></h3>${histHTML(ev,ref)}</section>
-    <section class="apartado"><h3>Versiones del texto <span class="n">${versiones(n).length}</span></h3>${versHTML(n,ref)}
+    ${anx.length?`<section class="apartado"><h2>Anexos <span class="n">${anx.length}</span></h2><p class="lsub" style="margin:-4px 0 6px">Cada anexo es una norma completa, con su propio texto y su propia vigencia.</p>
+      <div class="bloque" role="list" aria-label="Anexos">${anx.map((x,i)=>filaNormaHTML(x,estadoNorma(x,ref),ref,"",1,false,"data-anx").replace(" anexo"," anexo-propio")).join("")}</div></section>`:""}
+    <section class="apartado"><h2>Historia <span class="n">${ev.length}</span></h2>${histHTML(ev,ref)}</section>
+    <section class="apartado"><h2>Versiones del texto <span class="n">${versiones(n).length}</span></h2>${versHTML(n,ref)}
       <div class="quedia"><label for="qd">Ver cómo estaba el</label><input class="in" type="date" id="qd" value="${esc(ST.aFecha||todayISO())}" max="2100-12-31"><button class="btn sec" id="qdb">Consultar</button></div><div id="qdr"></div></section>
-    ${rels.length?`<section class="apartado"><h3>Relaciones</h3><ul class="rels">${rels.map(x=>`<li>${x}</li>`).join("")}</ul></section>`:""}
+    ${rels.length?`<section class="apartado"><h2>Relaciones</h2><ul class="rels">${rels.map(x=>`<li>${x}</li>`).join("")}</ul></section>`:""}
     <section class="apartado notas" id="notaspanel"></section>`;
   return {titulo:tituloNorma(n),html,acc:accionesDe("norma",n.id),bind:()=>{
     bindNotas("norma",n.id,n._g,render);
@@ -2047,7 +2072,8 @@ async function precargarTextos(){
 /* «arts. 12 y 15», «art. 8», «arts. 22 a 25», «artículos 3, 4 y 7» → {"12","15"}… */
 function artsDe(txt){
   const out=new Set();if(!txt)return out;
-  const s=plano(txt);if(!/art/.test(s))return out;
+  // «art. 14, numeral 3»: el 3 es un numeral del 14, no el artículo 3.
+  const s=plano(txt).replace(/\b(?:numeral(?:es)?|num\.|incisos?|literal(?:es)?|parrafos?)\s*\d+(?:\s*(?:,|y|e)\s*\d+)*/g," ");if(!/art/.test(s))return out;
   s.replace(/(\d+)\s*(?:a|al|-|–)\s*(\d+)/g,(m,a,b)=>{for(let i=+a;i<=+b&&i-a<300;i++)out.add(String(i));return " ";})
    .replace(/\d+/g,m=>{out.add(m);return m;});
   return out;
@@ -2091,7 +2117,7 @@ function vTexto(){
   $("#prev").innerHTML=`<div class="lect"><div class="lgrid">
       <header class="lhead"><p class="imprime">${esc(tituloNorma(n))} — texto vigente al ${esc(longDate(ref))}, impreso desde Quórum.</p>
         <p class="kick">${padre?`Anexo${numAnexo(n)<999?" "+numAnexo(n):""} de ${irA("norma",padre.id,esc(padre.nombre))}`:esc(n.tipo||"Norma")} · texto vigente</p>
-        <h2 id="ftit">${esc(tituloNorma(n))}</h2>
+        <h1 id="ftit">${esc(tituloNorma(n))}</h1>
         <p class="frase">${fraseNorma(n,ref)}</p>
         <div id="lavisos"></div>
         <div class="mini">${pdf?`<a href="${esc(pdf)}" target="_blank" rel="noopener noreferrer">${ico("doc")}PDF vigente</a>`:""}
@@ -2139,7 +2165,7 @@ function controlHTML(t){
   if(c.tablas)partes.push(`${c.tablas} tabla${c.tablas===1?"":"s"}`);
   if(c.figuras&&c.figuras.length)partes.push(`diagramas en ${pags(c.figuras)}`);
   if(c.ocr&&c.ocr.length)partes.push(c.ocr.length===t.paginas?"leído de un escaneo":`${pags(c.ocr)} de un escaneo`);
-  return `<section class="apartado"><h3>Del PDF al texto</h3><p class="frase" style="margin-top:0">${esc(may(partes.join(" · ")))}.</p></section>`;
+  return `<section class="apartado"><h2>Del PDF al texto</h2><p class="frase" style="margin-top:0">${esc(may(partes.join(" · ")))}.</p></section>`;
 }
 function avisosTexto(t){
   const c=t&&t.control,out=[];
@@ -2153,9 +2179,9 @@ function avisosTexto(t){
 }
 function margenHTML(n){
   const ref=hoyRef(),e=estadoNorma(n,ref),refs=cambiosA(n.id).filter(c=>c.articulos&&c.fecha<=ref);
-  return `<section class="apartado"><h3>En esta norma</h3><p class="frase" style="margin-top:0">${fraseNorma(n,ref)}</p></section>
-    <section class="apartado"><h3>Versiones <span class="n">${versiones(n).length}</span></h3>${versHTML(n,ref)}</section>
-    ${refs.length?`<section class="apartado"><h3>Reformas por artículo</h3><ul class="rels">${refs.map(c=>`<li><span class="verbo">${esc(c.tipo)}</span> · ${esc(c.articulos)}<span class="s">${c.por?linkPor(c,esc(porTxt(c))):esc(longDate(c.fecha))}</span></li>`).join("")}</ul></section>`:""}
+  return `<section class="apartado"><h2>En esta norma</h2><p class="frase" style="margin-top:0">${fraseNorma(n,ref)}</p></section>
+    <section class="apartado"><h2>Versiones <span class="n">${versiones(n).length}</span></h2>${versHTML(n,ref)}</section>
+    ${refs.length?`<section class="apartado"><h2>Reformas por artículo</h2><ul class="rels">${refs.map(c=>`<li><span class="verbo">${esc(c.tipo)}</span> · ${esc(c.articulos)}<span class="s">${c.por?linkPor(c,esc(porTxt(c))):esc(longDate(c.fecha))}</span></li>`).join("")}</ul></section>`:""}
     ${controlHTML(textoCargado(n))}
     <section class="apartado notas" id="notaspanel"></section>`;
 }
@@ -2187,8 +2213,8 @@ function pintaTexto(n,t){
     const cuerpoA=p0&&!ES_LISTA.test(p0)?`<p>${cab} ${marcar(p0,q)}</p>`+u.p.slice(1).map(x=>parr(x,q)).join(""):`<p>${cab}</p>`+u.p.map(x=>parr(x,q)).join("");
     return `<section class="lart" id="a-${esc(u.id)}" data-art="${esc(u.id)}">${cuerpoA}${notasArt(ns)}<div class="lanc" style="user-select:none"><button data-cpl="${esc(u.id)}" title="Copiar el enlace a este artículo">${ico("enlace")}Enlace</button><button data-cpc="${esc(u.id)}" title="Copiar la cita de este artículo">${ico("cita")}Cita</button></div></section>`;};
   const pintaCuerpo=q=>{
-    $("#ltx").innerHTML=t.unidades.map((u,i)=>u.t==="h1"?`<h3 class="lh1" id="u${i}">${marcar(u.txt,q)}${pg(u)}</h3>`
-      :u.t==="h2"?`<h4 class="lh2" id="u${i}">${marcar(u.txt,q)}${pg(u)}</h4>`
+    $("#ltx").innerHTML=t.unidades.map((u,i)=>u.t==="h1"?`<h2 class="lh1" id="u${i}">${marcar(u.txt,q)}${pg(u)}</h2>`
+      :u.t==="h2"?`<h3 class="lh2" id="u${i}">${marcar(u.txt,q)}${pg(u)}</h3>`
       :u.t==="art"?artHTML(u,q):u.t==="tabla"?tablaHTML(u,i,q):u.t==="fig"?figHTML(u,i,q)
       :parr(u.txt,q,u.de?"lcont":"",`u${i}`)).join("")||`<p class="vacio">El texto de esta norma está vacío.</p>`;
     const L=$("#ltx");
@@ -2278,9 +2304,9 @@ function sesionTxt(a){return (a.tipo?"Sesión "+a.tipo.toLowerCase():"Sesión")+
 function filaActaHTML(a,varios,q){
   const e=estadoActa(a),nr=resDeActa(a.id).length,vieja=e.key==="prov"&&e.dias>PROVISIONAL_DIAS;
   const t1=varios?cuerpo(a.cuerpo).nombre:sesionTxt(a)+(a.stub?" (sin registrar en Actas)":"");
-  const t2=[varios?sesionTxt(a):null,nr?`${nr} resolución${nr===1?"":"es"}`:"sin resoluciones"].filter(Boolean).map(esc);
+  const t2=[varios?sesionTxt(a):null,nr?`${nr} ${nr===1?"resolución":"resoluciones"}`:"sin resoluciones"].filter(Boolean).map(esc);
   if(vieja)t2.push(`<span class="estw at">provisional hace ${e.dias} días</span>`);
-  return `<div class="fila acta" data-a="${esc(a.id)}" role="option" tabindex="-1" aria-selected="false">
+  return `<div class="fila acta" data-a="${esc(a.id)}" role="listitem" tabindex="-1">
     <time class="fd" datetime="${esc(a.fecha)}"><b>${esc(fmes(a.fecha))}</b><span>${esc(diaSemana(a.fecha).slice(0,3))}</span></time>
     <div class="t1">${marcar(t1,q,"hit")}</div>
     <div class="doc">${docActaHTML(a,"lista")}</div>
@@ -2298,7 +2324,7 @@ function vActas(){
       ${buscadorLista("aq","Filtrar por cuerpo, fecha, n.º o lo resuelto",f.q)}
       <div class="lfil">${gsel("cuerpo",cs,f.cuerpo,"Cuerpo","Todos")}${gsel("anio",ys,f.anio,"Año","Todos")}
         ${gsel("estado",[["def","Definitivas"],["prov","Provisionales"],["stub","En elaboración"]],f.estado,"Acta","Todas")}</div></div>
-    <div class="lscroll" id="filas" data-sec="actas" role="listbox" aria-label="Actas"></div>`;
+    <div class="lscroll" id="filas" data-sec="actas" role="list" aria-label="Actas"></div>`;
   pintaFilas=()=>{
     const l=actasFiltradas(),hay=base.length,varios=new Set(l.map(x=>x.a.cuerpo)).size>1;
     $("#cnt").textContent=`${l.length} de ${hay} acta${hay===1?"":"s"}`;
@@ -2329,7 +2355,7 @@ function fichaActa(a){
   const paso=(ok,txt)=>`<li class="${ok?"hecho":"pend"}">${ok?ico("hecho"):sg("hueco","c-gris")}<span>${txt}</span></li>`;
   const html=`
     <p class="kick">${fondo?esc(fondoNombre(fondo)):"Sesión"}</p>
-    <h2 class="tit" id="ftit">${esc(cuerpo(a.cuerpo).nombre)} — ${esc(sesionTxt(a))}</h2>
+    <h1 class="tit" id="ftit">${esc(cuerpo(a.cuerpo).nombre)} — ${esc(sesionTxt(a))}</h1>
     <p class="tit-fecha">${tiempo(a.fecha,may(largaDia(a.fecha)))}</p>
     <p class="frase">${fraseActa(a)}</p>
     <ol class="pasos" aria-label="Recorrido del acta">
@@ -2344,10 +2370,10 @@ function fichaActa(a){
       ${!def&&!pro?`<li class="no"><div class="docb">${ico("doc","i20")}<span class="dx"><span class="dt">Sin PDF del acta</span><span class="dd">${a.stub?"El acta está en elaboración":"La matriz no trae el enlace"}</span></span></div></li>`:""}
     </ul>
     <div class="mini"><button data-cita="acta|${esc(a.id)}">${ico("cita")}Copiar cita</button><button data-enlace="acta|${esc(a.id)}">${ico("enlace")}Copiar enlace</button></div>
-    <section class="apartado"><h3>Orden del día · lo resuelto <span class="n">${rs.length}</span></h3>
-      ${noVig?`<p class="lsub" style="margin:-4px 0 8px">De esta sesión, ${noVig} resolución${noVig===1?" ya no está vigente":"es ya no están vigentes"}.</p>`:""}
+    <section class="apartado"><h2>Orden del día · lo resuelto <span class="n">${rs.length}</span></h2>
+      ${noVig?`<p class="lsub" style="margin:-4px 0 8px">De esta sesión, ${noVig} ${noVig===1?"resolución ya no está vigente":"resoluciones ya no están vigentes"}.</p>`:""}
       ${rs.length?`<div class="puntos">${rs.map(r=>puntoHTML(r,ref)).join("")}</div>`:`<p class="lsub">No hay resoluciones de esta sesión en la matriz.</p>`}</section>
-    <section class="apartado"><h3>Datos</h3>${datosHTML([
+    <section class="apartado"><h2>Datos</h2>${datosHTML([
       ["Cuerpo",esc(cuerpo(a.cuerpo).nombre)],["Fondo",fondo?esc(fondoNombre(fondo)):"No lo dice la matriz"],
       ["Fecha",tiempo(a.fecha,longDate(a.fecha))],["Sesión",esc(a.tipo||"Sin tipo registrado")+(a.numero?" · n.º "+esc(a.numero):"")],
       ["Acta aprobada",a.aprobacion?tiempo(a.aprobacion,longDate(a.aprobacion)):e.key==="prov"?"Todavía no":"Sin fecha en la matriz"],
@@ -2367,7 +2393,7 @@ function resFiltradas(){
 function filaResHTML(r,e,q){
   const est=e.key==="reformada"?`<span class="estw">${sg("lleno","c-sec")}Reformada</span>`:e.key==="vence"?`<span class="estw at">${sg("medio","c-aviso")}pierde efecto el ${esc(fcorta(e.cambio.fecha))}</span>`
     :e.key==="baja"?`<span class="estw">${sg("baja","c-gris")}${esc(e.label)}</span>`:"";
-  return `<div class="fila res${e.key==="baja"?" baja":""}" data-r="${esc(r.id)}" role="option" tabindex="-1" aria-selected="false">
+  return `<div class="fila res${e.key==="baja"?" baja":""}" data-r="${esc(r.id)}" role="listitem" tabindex="-1">
     <div class="rid"><b>${esc(r.cuerpo)}</b> · ${tiempo(r.fecha,fmes(r.fecha))} · p. ${esc(r.punto)}${r.materia?` · ${esc(r.materia)}`:""}</div>
     <div class="der">${est}</div>
     <div class="t1">${marcar(r.texto,q,"hit")}</div>
@@ -2387,7 +2413,7 @@ function vResoluciones(){
       ${buscadorLista("rq","Filtrar en lo resuelto, por cuerpo, fecha o punto",f.q)}
       <div class="lfil">${gsel("estado",[["vig","Vigentes"],["reformada","Reformadas"],["baja","Sin efecto o derogadas"]],f.estado,"Estado","Todas")}
         ${gsel("cuerpo",cs,f.cuerpo,"Cuerpo","Todos")}${gsel("materia",ms,f.materia,"Materia","Todas")}${gsel("anio",ys,f.anio,"Año","Todos")}</div></div>
-    <div class="lscroll" id="filas" data-sec="resoluciones" role="listbox" aria-label="Resoluciones"></div>`;
+    <div class="lscroll" id="filas" data-sec="resoluciones" role="list" aria-label="Resoluciones"></div>`;
   pintaFilas=()=>{
     const l=resFiltradas(),hay=RESOL().filter(r=>enFondo(fondoDeCuerpo(r.cuerpo))).length;
     $("#cnt").textContent=`${l.length} de ${hay} resolucion${hay===1?"":"es"}`;
@@ -2410,7 +2436,7 @@ function fichaRes(r){
   const fija=e.cambio?hist.findIndex(h=>h.c===e.cambio):e.reformas&&e.reformas.length?hist.findIndex(h=>h.c===e.reformas[e.reformas.length-1]):0;
   const html=`
     <p class="kick">${fondo?esc(fondoNombre(fondo)):"Resolución"}</p>
-    <h2 class="tit" id="ftit">${esc(cuerpo(r.cuerpo).nombre)} · ${esc(longDate(r.fecha))} · punto ${esc(r.punto)}</h2>
+    <h1 class="tit" id="ftit">${esc(cuerpo(r.cuerpo).nombre)} · ${esc(longDate(r.fecha))} · punto ${esc(r.punto)}</h1>
     <p class="frase">${fraseRes(r,ref)}</p>
     <p class="literal${e.key==="baja"?" baja":""}">${esc(r.texto)}</p>
     <ul class="docs">
@@ -2420,17 +2446,17 @@ function fichaRes(r){
         :`<li class="no"><div class="docb">${ico("sesion","i20")}<span class="dx"><span class="dt">Acta en elaboración</span><span class="dd">Lo resuelto viene de la matriz</span></span></div></li>`}
     </ul>
     <div class="mini"><button data-cita="resolucion|${esc(r.id)}">${ico("cita")}Copiar cita</button><button data-enlace="resolucion|${esc(r.id)}">${ico("enlace")}Copiar enlace</button></div>
-    <section class="apartado"><h3>Datos</h3>${datosHTML([
+    <section class="apartado"><h2>Datos</h2>${datosHTML([
       ["Órgano",esc(cuerpo(r.cuerpo).nombre)],["Fondo",fondo?esc(fondoNombre(fondo)):"No lo dice la matriz"],
       ["Sesión",a&&!a.stub?irA("acta",a.id,esc(sesionTxt(a)))+`<div class="s">${esc(fdate(r.fecha))}</div>`:esc("Del "+fdate(r.fecha))],["Punto",esc(r.punto)],
       ["Fecha",tiempo(r.fecha,may(largaDia(r.fecha)))],["Materia",r.materia?esc(r.materia):"Sin materia en la matriz"],
       ["Vigencia",esc(e.label)],
       normas.length?["Normas que aprobó",normas.map(n=>irA("norma",n.id,esc(tituloNorma(n)))).join("<br>"),true]:null,
       r.obs?["Observaciones",esc(r.obs),true]:null])}</section>
-    <section class="apartado"><h3>Historia <span class="n">${hist.length}</span></h3>
+    <section class="apartado"><h2>Historia <span class="n">${hist.length}</span></h2>
       <table class="tabla-h"><thead><tr><th scope="col">Fecha</th><th scope="col">Órgano</th><th scope="col">Acto</th><th scope="col">Dónde</th></tr></thead>
       <tbody>${hist.map((h,i)=>`<tr${i===fija?' class="fija" title="Esto fija su estado de hoy"':""}><td>${tiempo(h.d,fdate(h.d))}</td><td>${esc(h.org)}</td><td>${esc(h.acto)}</td><td>${h.donde}</td></tr>`).join("")}</tbody></table></section>
-    ${efectos.length||normas.length?`<section class="apartado"><h3>Lo que resolvió sobre otras</h3><ul class="rels">
+    ${efectos.length||normas.length?`<section class="apartado"><h2>Lo que resolvió sobre otras</h2><ul class="rels">
       ${normas.map(n=>`<li><span class="verbo">Aprueba:</span> ${irA("norma",n.id,esc(tituloNorma(n)))}</li>`).join("")}
       ${efectos.map(c=>`<li><span class="verbo">${esc(c.tipo)}:</span> ${linkObjetivo(c)}${c.articulos?`, ${esc(c.articulos)}`:""}<span class="s">${c.fecha>todayISO()?"Rige desde el ":"Desde el "}${esc(longDate(c.fecha))}</span></li>`).join("")}</ul></section>`:""}
     <section class="apartado notas" id="notaspanel"></section>`;
@@ -2466,8 +2492,8 @@ function vNotas(){
   const sel=Math.min(ST.sel.notas||0,Math.max(0,l.length-1));
   $("#lista").innerHTML=`<div class="lcab"><div class="lt"><h1>Mis notas</h1><span class="cnt">${l.length} nota${l.length===1?"":"s"}</span></div>
       <p class="lsub">Solo en este navegador, cifradas con la frase de cada grupo.</p></div>
-    <div class="lscroll" id="filas" data-sec="notas" role="listbox" aria-label="Mis notas">${l.length?l.map((n,k)=>{const t=titulo(n);
-      return `<div class="fila" data-sel="${k}" role="option" tabindex="-1" aria-selected="${k===sel?"true":"false"}"><div class="t1" style="font-weight:400;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(n.txt)}</div>
+    <div class="lscroll" id="filas" data-sec="notas" role="list" aria-label="Mis notas">${l.length?l.map((n,k)=>{const t=titulo(n);
+      return `<div class="fila" data-sel="${k}" role="listitem" tabindex="-1"${k===sel?' aria-current="true"':""}><div class="t1" style="font-weight:400;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(n.txt)}</div>
         <div class="der">${tiempo(n.ts.slice(0,10),fcorta(n.ts.slice(0,10)))}</div><div class="t2"><span class="pt">${t?esc(trunc(t,70)):"Ya no está en la matriz"}</span></div></div>`;}).join("")
       :`<div class="vacio"><b>Aún no hay notas</b>Se añaden desde cualquier norma, acta o resolución, al pie de su ficha.</div>`}</div>`;
   bindFilas($("#filas"));marcarSel("data-sel",l.length?sel:null);
@@ -2492,10 +2518,10 @@ function vRevision(){
   REVISION_VISTA=[];hojas.forEach(h=>l.filter(x=>x.hoja===h).forEach(x=>REVISION_VISTA.push(x)));
   const sel=Math.min(ST.sel.revision||0,Math.max(0,REVISION_VISTA.length-1));
   let h="";hojas.forEach(hj=>{const xs=REVISION_VISTA.map((x,k)=>({x,k})).filter(o=>o.x.hoja===hj);
-    h+=`<div class="gcab" role="presentation">Hoja ${esc(hj)} <span class="n">${xs.length}</span></div>`+xs.map(({x,k})=>`<div class="fila pend" data-sel="${k}" role="option" tabindex="-1" aria-selected="${k===sel?"true":"false"}">${sg("triangulo","c-aviso")}<div class="t1">${esc(x.texto)}</div><div class="t2"><span class="pt">Hoja ${esc(x.hoja)}${x.fila?", renglón "+esc(x.fila):""}</span><span class="pt">${x.origen==="robot"?"lo encontró el robot":"se ve desde aquí"}</span></div></div>`).join("");});
+    h+=`<div class="gcab" role="presentation">Hoja ${esc(hj)} <span class="n">${xs.length}</span></div>`+xs.map(({x,k})=>`<div class="fila pend" data-sel="${k}" role="listitem" tabindex="-1"${k===sel?' aria-current="true"':""}>${sg("triangulo","c-aviso")}<div class="t1">${esc(x.texto)}</div><div class="t2"><span class="pt">Hoja ${esc(x.hoja)}${x.fila?", renglón "+esc(x.fila):""}</span><span class="pt">${x.origen==="robot"?"lo encontró el robot":"se ve desde aquí"}</span></div></div>`).join("");});
   $("#lista").innerHTML=`<div class="lcab"><div class="lt"><h1>Revisión de la matriz</h1><span class="cnt">${l.length} por completar</span></div>
       <p class="lsub">Para quien mantiene el Excel. Al corregirlo, desaparece en la siguiente publicación.</p></div>
-    <div class="lscroll" id="filas" data-sec="revision" role="listbox" aria-label="Revisión">${h||`<div class="vacio"><b>Todo en orden</b>La matriz no tiene nada pendiente.</div>`}</div>`;
+    <div class="lscroll" id="filas" data-sec="revision" role="list" aria-label="Revisión">${h||`<div class="vacio"><b>Todo en orden</b>La matriz no tiene nada pendiente.</div>`}</div>`;
   bindFilas($("#filas"));marcarSel("data-sel",REVISION_VISTA.length?sel:null);
   const it=REVISION_VISTA[sel];
   if(!it){pintaFicha({html:`<div class="vacio"><b>Nada que revisar</b>Las actas tienen su definitiva y cada norma su enlace.</div>`,acc:[]});return;}
@@ -2504,7 +2530,7 @@ function vRevision(){
   if(f){f.html=cab+f.html;pintaFicha(f,{t:it.go[0],id:it.go[1]});}
   else pintaFicha({html:`<p class="kick">Hoja ${esc(it.hoja)}${it.fila?", renglón "+esc(it.fila):""}</p><h2 class="tit">Lo encontró el robot al leer el Excel</h2>
     <p class="frase">${sg("triangulo","c-aviso")}<span>${esc(it.texto)}</span></p>
-    <section class="apartado"><h3>Cómo se corrige</h3><ol class="pasos-n" style="margin:0;padding-left:20px">
+    <section class="apartado"><h2>Cómo se corrige</h2><ol class="pasos-n" style="margin:0;padding-left:20px">
       <li>Abre el Excel de la matriz en la hoja <b>${esc(it.hoja)}</b>${it.fila?`, renglón <b>${esc(it.fila)}</b>`:""}.</li>
       <li>Completa o corrige lo que dice el aviso; si falta un renglón en otra hoja, añádelo allí.</li>
       <li>Guarda. En la siguiente publicación del robot, este aviso desaparece solo.</li></ol></section>`,acc:[]});
@@ -2538,7 +2564,7 @@ document.addEventListener("keydown",e=>{
   if(ST.view==="texto"&&(e.key==="f"||e.key==="F")){e.preventDefault();toggleLectura();return;}
   const enPrev=t&&t.closest&&t.closest("#prev");
   if(!enPrev&&ST.view!=="texto"&&(e.key==="ArrowDown"||e.key==="j"||e.key==="ArrowUp"||e.key==="k")){if(moverSel(e.key==="ArrowDown"||e.key==="j"?1:-1))e.preventDefault();return;}
-  if(e.key==="Enter"&&(!t||t===document.body||(t.classList&&t.classList.contains("fila")&&t.getAttribute("aria-selected")==="true"))){e.preventDefault();accionPrincipal();}
+  if(e.key==="Enter"&&(!t||t===document.body||(t.classList&&t.classList.contains("fila")&&t.getAttribute("aria-current")==="true"))){e.preventDefault();accionPrincipal();}
 });
 let anchoAntes=window.innerWidth||0;
 window.addEventListener("resize",()=>{const w=window.innerWidth||0,cruza=c=>(w>=c)!==(anchoAntes>=c);
@@ -2624,16 +2650,6 @@ function renderLogin(){
       if(!ab.length){$("#lerr").innerHTML=`<div class="errbox">Esa frase no abre nada. Revísala (van las palabras con guiones, en minúsculas) o pide la tuya a quien administra ${esc(MARCA.nombre)}.</div>`;inp.select();return false;}
       MSG_LOGIN="";aplicarHash();render();setTimeout(precargarTextos,400);return true;});};
 }
-
-/* ================= TOOLTIP ================= */
-const tipEl=document.getElementById("tip");
-document.addEventListener("mousemove",e=>{
-  const t=e.target.closest&&e.target.closest("[data-tip]");
-  if(t){tipEl.innerHTML=t.getAttribute("data-tip");tipEl.style.display="block";
-    tipEl.style.left=Math.min(e.clientX+14,window.innerWidth-tipEl.offsetWidth-10)+"px";
-    tipEl.style.top=Math.min(e.clientY+14,window.innerHeight-tipEl.offsetHeight-10)+"px";}
-  else tipEl.style.display="none";
-});
 
 /* ================= ARRANQUE =================
    Se baja el índice y los sobres cifrados; nada se descifra hasta que alguien

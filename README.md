@@ -114,8 +114,9 @@ otro lado para siempre.
 
 ## El logo
 
-Guarda el archivo junto a `index.html` como `logo.svg` (o `logo.png`) y escribe su nombre
-en `MARCA.logo`, al inicio del script de `index.html`.
+Los logos del FIAS van embebidos en `index.html` (la constante `LOGO`): la política de
+seguridad de la página solo admite imágenes propias o `data:`. Para cambiarlos, se
+reemplaza ahí su versión en base64.
 
 ## Para quien mantiene el código
 

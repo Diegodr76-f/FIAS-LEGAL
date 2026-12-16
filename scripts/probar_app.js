@@ -118,6 +118,10 @@ const texto=w=>[...w.document.body.children].filter(e=>e.tagName!=='SCRIPT').map
   ok(/4 de 59/.test(w.document.querySelector('#cnt').textContent),'busca cada palabra en cualquier parte',w.document.querySelector('#cnt').textContent);
   ev(w,'ST.rf.q=""');
   ok(ev(w,'buscarTodo("teletrabajo").some(h=>h.t==="norma")'),'el buscador de arriba encuentra normas');
+  ok(ev(w,'buscarTodo("reglamento").filter(h=>h.t==="norma").map(h=>h.a)').every((a,i,v)=>/Reglamento/.test(a)||v.slice(i).every(x=>!/Reglamento/.test(x))),
+    'primero las normas que lo traen en el nombre',ev(w,'buscarTodo("reglamento").filter(h=>h.t==="norma").map(h=>h.a)'));
+  ok(ev(w,'[...artsDe("art. 14, numeral 3")].join()')==='14'&&ev(w,'[...artsDe("art. 5, inciso 2, y art. 7")].join()')==='5,7'&&ev(w,'[...artsDe("arts. 22 a 24")].join()')==='22,23,24',
+    'un numeral o un inciso no es otro artículo',ev(w,'[...artsDe("art. 14, numeral 3")].join()'));
   ok(ev(w,'buscarTodo("08/08/2026").some(h=>h.t==="acta"&&h.id==="ja-fap_2026-08-08")'),'y sesiones por la fecha como se escribe');
   ok(ev(w,'buscarTodo("junta agosto 2026").length>0')&&ev(w,'buscarTodo("codificacion").length>0'),'sin tildes y en cualquier orden');
   ev(w,'go("panel")');
@@ -199,6 +203,13 @@ const texto=w=>[...w.document.body.children].filter(e=>e.tagName!=='SCRIPT').map
   let w4=nuevoDom({ls,hash:'#/resolucion/ja-fap_2026-08-08_p3'});
   await cargado(w4);await entrar(w4,FRASES.legal);
   ok(/Nota confidencial de prueba/.test(texto(w4)),'al volver a entrar con la frase, la nota está');
+  // Dos cambios de frase seguidos, y luego vuelve la primera: sus notas apartadas reaparecen.
+  const nota=(id,txt)=>`NOTAS.zz.push({id:"${id}",ref:{t:"acta",id:"x"},txt:"${txt}",ts:"2026-01-01T00:00:00"});`;
+  await ev(w4,`(async()=>{await abrirNotas("zz","frase-uno-para-probar-notas");${nota("n1","primera")}await guardarNotas("zz");
+    await abrirNotas("zz","frase-dos-para-probar-notas");${nota("n2","segunda")}await guardarNotas("zz");
+    await abrirNotas("zz","frase-tres-para-probar-notas");await abrirNotas("zz","frase-uno-para-probar-notas");})()`);
+  ok(ev(w4,'NOTAS.zz.map(n=>n.id).join()')==='n1'&&Object.keys(w4.localStorage).filter(k=>k.startsWith('quorum_notas_zz_anterior')).length===1,
+    'si vuelve una frase anterior, sus notas reaparecen; las de otra frase siguen apartadas',[ev(w4,'NOTAS.zz.map(n=>n.id).join()'),Object.keys(w4.localStorage)]);
 
   seccion('7. Cerrar es olvidar');
   ev(w,'cerrarSesion("x")');
@@ -209,6 +220,10 @@ const texto=w=>[...w.document.body.children].filter(e=>e.tagName!=='SCRIPT').map
   ev(w,'BLOQUEO_MIN=0.002;tocar()');
   ok(await hasta(()=>w.document.querySelector('#lf'),3000)&&/inactividad/.test(texto(w)),'se cierra sola sin uso');
   ev(w,'BLOQUEO_MIN=20');
+  await entrar(w,FRASES.legal);
+  ok(ev(w,'ultimoUso>0&&relojBloqueo!==null'),'el reloj arranca al entrar, aunque no se toque nada');
+  ev(w,'ultimoUso=Date.now()-21*60000');w.dispatchEvent(new w.Event('mousemove'));
+  ok(w.document.querySelector('#lf')&&/inactividad/.test(texto(w)),'tras una suspensión, el primer movimiento cierra en vez de reiniciar el reloj');
 
   seccion('8. Lo que viene del Excel nunca se interpreta como código');
   ev(w,`DEMO=true;fusionar({grupo:"x",cuerpos:[{sigla:"JA-FAP",nombre:"Junta <b>x</b>"}],actas:[{id:"ja-fap_2030-01-01",cuerpo:"JA-FAP",fecha:"2030-01-01"}],

@@ -350,7 +350,7 @@ class Matriz:
                              "materia": texto(d.get("materia")), "enlace": u, "obs": texto(d.get("obs")), "fila": i}
 
     def _normas(self, wb):
-        self.por_nombre, self.sin_sesion = {}, []
+        self.por_nombre, self.sin_sesion, completos = {}, [], set()
         for i, d in filas(wb, "Normativa"):
             n = texto(d.get("nombre"))
             if not n:
@@ -361,17 +361,21 @@ class Matriz:
             if s is False:
                 continue
             if s is None and not propios:
-                self.aviso("Normativa", i, "sin órgano ni grupo de acceso no se sabe quién la puede ver; no se publica",
-                           f"«{n}»: no tiene órgano que la apruebe ni grupo de acceso. Sin uno de los dos no se sabe quién puede verla, así que no se publica.")
+                # Sin grupo, el aviso llega a todos: no lleva el nombre de la norma.
+                self.aviso("Normativa", i, "sin órgano ni grupo de acceso no se sabe quién la puede ver; no se publica")
                 continue
             g = propios or self.grupo_de(s)
             f = self._fecha("Normativa", i, d.get("fecha"), "la fecha de aprobación", grupo=g)
             if not f:
                 continue
-            nid = slug(n)
-            if nid in self.normas:
+            if slug(n, 999) in completos:
                 self.aviso("Normativa", i, "norma repetida; vale el primer renglón", f"«{n}» está dos veces; vale el primer renglón.", g)
                 continue
+            completos.add(slug(n, 999))
+            # El id se recorta a 60 letras: dos nombres largos pueden empezar igual.
+            nid, k = slug(n), 2
+            while nid in self.normas:
+                nid, k = f"{slug(n)}-{k}", k + 1
             p = punto(d.get("punto"))
             res = self.ref_res(s, f, p) if p and s else None
             if res and res not in self.res:
@@ -425,8 +429,8 @@ class Matriz:
             if nombre:
                 nid = self.por_nombre.get(plano(nombre))
                 if not nid:
-                    self.aviso("Cambios", i, "la norma afectada no está en la hoja Normativa; el renglón no se publica",
-                               f"«{nombre}» no está en la hoja Normativa (¿el nombre está escrito distinto?).")
+                    # Sin norma no se sabe el grupo: el aviso llega a todos, sin el nombre.
+                    self.aviso("Cambios", i, "la norma afectada no está en la hoja Normativa (¿el nombre está escrito distinto?); el renglón no se publica")
                     continue
                 n = self.normas[nid]
                 a = {"t": "norma", "id": nid, "nombre": n["nombre"], "fecha": n["fecha"]}
@@ -527,13 +531,10 @@ class Matriz:
 
 # ------------------------------------------------------- textos de normas
 def descargar_pdf(url):
-    import requests
-    if "download=1" not in url:
-        url += ("&" if "?" in url else "?") + "download=1"
-    r = requests.get(url, timeout=120, allow_redirects=True)
-    if r.status_code != 200 or not r.content.startswith(b"%PDF"):
+    pdf = descargar(url)
+    if not pdf.startswith(b"%PDF"):
         raise ValueError("no es un PDF")
-    return r.content
+    return pdf
 
 
 def _llave_cache(secreto):

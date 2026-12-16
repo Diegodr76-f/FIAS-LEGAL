@@ -18,6 +18,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from matriz import HOJAS, plano  # noqa: E402
+from publicar import Alto, mapa_columnas  # noqa: E402
 import crear_plantilla  # noqa: E402
 
 
@@ -25,17 +26,12 @@ def leer(ruta):
     import openpyxl
     wb = openpyxl.load_workbook(ruta, data_only=True)
     datos, sobra = {}, []
-    for hoja, cols in HOJAS.items():
+    for hoja in HOJAS:
         if hoja not in wb.sheetnames:
             continue
         ws = wb[hoja]
         encs = [plano(c.value) for c in ws[1]]
-        mapa = {}
-        for clave, enc, *_ in cols:
-            e = plano(enc)
-            j = next((j for j, h in enumerate(encs) if h == e or (h and h.startswith(e))), None)
-            if j is not None:
-                mapa[clave] = j
+        mapa = mapa_columnas(ws, hoja)   # la misma regla del robot
         sobra += [f"{hoja} → «{ws[1][j].value}»" for j, h in enumerate(encs) if h and j not in mapa.values()]
         filas = []
         for fila in ws.iter_rows(min_row=2, values_only=True):
@@ -48,7 +44,10 @@ def leer(ruta):
 
 if __name__ == "__main__":
     origen, destino = sys.argv[1], sys.argv[2]
-    datos, sobra = leer(origen)
+    try:
+        datos, sobra = leer(origen)
+    except Alto as e:
+        sys.exit("ERROR: " + str(e))
     crear_plantilla.libro(datos=datos).save(destino)
     for hoja, filas in datos.items():
         print(f"{hoja}: {len(filas)} renglones")
