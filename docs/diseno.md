@@ -708,7 +708,7 @@ peso 600 y enlaces subrayados), legislation.gov.uk (frase de punto en el tiempo)
 | `--acento-tinte` | `#E5F3F9` | fondo de «voz de Quórum» (notas, En pocas palabras) | — |
 | `--ok` | `#2B7440` | solo el signo de la frase en la ficha | 5,7:1 |
 | `--aqui` / `--aqui-suave` | `#FECD00` / `#FFE680` | foco, coincidencia actual / demás coincidencias | texto `#192930`: 9,9:1 / 12,1:1 |
-| `--aviso` / `--aviso-tinte` | `#9D6300` / `#FFF4DA` | por derogarse, provisional > 60 d, fecha distinta de hoy | 5,0:1 |
+| `--aviso` / `--aviso-tinte` | `#8A5600` / `#FFF4DA` | por derogarse, provisional > 60 d, fecha distinta de hoy | 6,2:1 (5,0:1 sobre la fila elegida) |
 | `--alerta` / `--alerta-tinte` | `#B42318` / `#FDECEA` | solo lo que requiere acción | 6,6:1 |
 | `--franja` | `#FECD00` 50 % · `#213A80` 25 % · `#E3001F` 25 % | banda de 4 px arriba de todo | — |
 | `--marca` | `#18A1D1`, `#BBD13D` | solo en la marca | — |
@@ -812,7 +812,7 @@ ficha es la vista previa, en una columna.
 | `--acento-tinte` | `#E8EBF5` | fila seleccionada con foco, voz de Quórum | texto secundario 5,4:1 |
 | `--lima` | `#BBD13D` | solo el punto de la marca | — |
 | `--aqui` / `--aqui-suave` | `#FECD00` / `#FFE680` | foco y coincidencias | — |
-| `--aviso` / `--aviso-tinte` | `#9D6300` / `#FFF4DA` | | 5,0:1 |
+| `--aviso` / `--aviso-tinte` | `#8A5600` / `#FFF4DA` | | 6,2:1 |
 | `--alerta` / `--alerta-tinte` | `#B42318` / `#FDECEA` | | 6,6:1 |
 
 Modo oscuro diseñado (opcional, no invertido), bajo `prefers-color-scheme: dark`: `--fondo #161614`,
@@ -916,7 +916,7 @@ identidad está en la **estructura de márgenes**, no en el adorno.
 | `--tinta` | `#213772` | números colgados de artículos y puntos | 11,3:1 |
 | `--lima` | `#BBD13D` | filete de marca de 2 px bajo «Quórum» y regla vertical del margen del lector (decorativo) | — |
 | `--aqui` / `--aqui-suave` | `#FECD00` / `#FFE680` | foco y coincidencias | — |
-| `--aviso` / `--aviso-tinte` | `#9D6300` / `#FFF4DA` | | 5,0:1 |
+| `--aviso` / `--aviso-tinte` | `#8A5600` / `#FFF4DA` | | 6,2:1 |
 | `--alerta` / `--alerta-tinte` | `#B42318` / `#FDECEA` | | 6,6:1 |
 
 **Tipografía.** Interfaz: **Hanken Grotesk** 400 / 500 / 600 + 400 itálica (cifras tabulares de serie,

@@ -154,6 +154,8 @@ python3 scripts/probar_robot.py
 node scripts/probar_app.js       # usa probar_robot.py --sitio: cifra Python, descifra WebCrypto
 ```
 
-Los tres corren en `.github/workflows/comprobaciones.yml`. Si añades comportamiento, añade la
-comprobación. Las pantallas se miran en Chromium (Playwright) a 1366 y a 390 px de ancho; jsdom
+Los tres corren en `.github/workflows/comprobaciones.yml`, y un push a `main` se publica solo si
+pasan (`publicar.yml` espera a «Comprobaciones» con `workflow_run`). El robot no hace commits, así que
+cada corrida programada vuelve a habilitar su workflow (`seguir-vivo`): GitHub apaga los programados
+tras 60 días sin commits. Si añades comportamiento, añade la comprobación. Las pantallas se miran en Chromium (Playwright) a 1366 y a 390 px de ancho; jsdom
 no tiene anchos.

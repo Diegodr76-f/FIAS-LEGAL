@@ -28,7 +28,6 @@ qué páginas se leyeron con OCR y con qué seguridad, cuáles son diagramas y
 cuáles no traían texto legible. El robot avisa en «Revisión de la matriz»
 cuando algo no pasó, y el lector lo dice arriba del texto.
 """
-import io
 import os
 import re
 import shutil
@@ -67,10 +66,6 @@ def _lineas_pagina(page, pn):
             out.append({"p": pn, "x": l["bbox"][0], "y": l["bbox"][1], "y2": l["bbox"][3], "bbox": tuple(l["bbox"]),
                         "rel": l["bbox"][1] / alto, "t": t, "b": bold, "h": spans[0]["size"], "src": "d"})
     return out
-
-
-def _lineas_digitales(doc):
-    return [l for pn, page in enumerate(doc) for l in _lineas_pagina(page, pn)]
 
 
 def _celda(c):
@@ -168,14 +163,10 @@ def _ocr_pagina(page):
     return txt, (sum(confs) / len(confs) if confs else 0.0)
 
 
-def _ocr(doc):
-    return [_ocr_pagina(page)[0] for page in doc]
-
-
-def _lineas_ocr(paginas, numeros=None):
+def _lineas_ocr(paginas, numeros):
     out = []
     for k0, txt in enumerate(paginas):
-        pn = numeros[k0] if numeros else k0
+        pn = numeros[k0]
         lineas = txt.splitlines()
         n = len(lineas) or 1
         for k, t in enumerate(lineas):
@@ -224,18 +215,10 @@ def _cierra(t):
     return bool(re.search(r"[.:;!?)»\"]$", t))
 
 
-def _parrafos_digitales(lineas):
+def _parrafos(lineas):
     """Junta renglones en párrafos: hay párrafo nuevo si cambia la negrita, si
     hay un salto vertical grande, o si el renglón empieza un artículo, un título
     o un elemento de lista. Una tabla o un diagrama es su propio párrafo."""
-    return _parrafos(lineas)
-
-
-def _parrafos_ocr(lineas):
-    return _parrafos(lineas)
-
-
-def _parrafos(lineas):
     pars, cur, prev, blanco = [], None, None, False
     for l in lineas:
         if l.get("tabla") is not None or l.get("figura"):

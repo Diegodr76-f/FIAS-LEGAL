@@ -508,11 +508,23 @@ def main():
                    {"nombre": "Manual de prueba con punto en palabras", "organo": "DIR-FIAS", "fecha": "2018-08-16", "punto": "Cinco", "grupo": "Legal y financiero"},
                    {"nombre": "Anexo 1 del Manual de prueba", "anexo": "manual de prueba con PUNTO en palabras", "organo": "DIR-FIAS", "fecha": "2018-08-16"},
                    {"nombre": "Anexo huérfano", "anexo": "Norma que no existe", "organo": "DIR-FIAS", "fecha": "2018-08-16"},
-                   {"nombre": "Sin órgano ni grupo", "fecha": "2020-01-01"}]
+                   {"nombre": "Sin órgano ni grupo", "fecha": "2020-01-01"},
+                   {"nombre": "Anexo al Manual Operativo del Fondo de Áreas Protegidas: Formulario de informe técnico", "organo": "DIR-FIAS", "fecha": "2018-08-16"},
+                   {"nombre": "Anexo al Manual Operativo del Fondo de Áreas Protegidas: Formulario de informe financiero", "organo": "DIR-FIAS", "fecha": "2018-08-16"}]
         for k, f in enumerate(filas_n):
             for c, v in f.items():
                 wn.cell(row=n0 + k, column=col(wn, c, "Normativa")).value = v
+        wc = wb["Cambios"]
+        c0 = wc.max_row + 1
+        wc.cell(row=c0, column=col(wc, "norma", "Cambios")).value = "Norma secreta mal escrita"
+        wc.cell(row=c0, column=col(wc, "tipo", "Cambios")).value = "Reforma"
         m = publicar.Matriz().leer(wb)
+        largo = "anexo-al-manual-operativo-del-fondo-de-areas-protegidas-form"
+        ok(m.normas.get(largo, {}).get("nombre", "").endswith("técnico") and m.normas.get(largo + "-2", {}).get("nombre", "").endswith("financiero"),
+           "dos nombres largos que empiezan igual son dos normas: la segunda no se pierde", [k for k in m.normas if k.startswith(largo)])
+        ok(not any("Sin órgano ni grupo" in a["texto"] or "secreta" in a["texto"] for a in m.avisos)
+           and ("Cambios", c0) in {(a["hoja"], a["fila"]) for a in m.avisos},
+           "un aviso que llega a todos los grupos dice hoja y fila, no el nombre de la norma")
         sso = m.normas.get("reglamento-de-seguridad-y-salud-ocupacional")
         ok(sso and sso["grupos"] == ["legal", "rr-hh"] and not sso["organo"], "sin órgano (la aprobó el Ministerio) se publica, si dice quién la ve")
         ok("sin-organo-ni-grupo" not in m.normas and ("Normativa", n0 + 4) in {(a["hoja"], a["fila"]) for a in m.avisos},
